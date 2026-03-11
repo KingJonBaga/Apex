@@ -16,6 +16,36 @@
       background-color: #f9fafb;
     }
 
+    /* Flash Messages */
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .flash-messages {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 100;
+      max-width: 400px;
+    }
+    .flash-message {
+      color: white;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      animation: slideIn 0.3s ease;
+    }
+    .flash-success { background-color: #10b981; }
+    .flash-danger { background-color: #dc2626; }
+
+    /* Welcome text */
+    .welcome-text {
+      color: white;
+      font-size: 0.875rem;
+      margin-right: 0.5rem;
+    }
+
     /* Header */
     .header {
       background: linear-gradient(to right, #111827, #1f2937);
@@ -466,7 +496,7 @@
     /* CTA Section */
     .cta-section {
       background: linear-gradient(rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.9)),
-                  url('https://images.unsplash.com/photo-1590556409324-aa1d726e5c3c?w=1200&q=80 ');
+                  url('https://images.unsplash.com/photo-1590556409324-aa1d726e5c3c?w=1200&q=80');
       background-size: cover;
       background-position: center;
       padding: 5rem 0;
@@ -787,14 +817,285 @@
     .hidden {
       display: none !important;
     }
+
+    /* Booking Modal Specific Styles */
+    .booking-modal-content {
+      max-width: 500px;
+    }
+
+    .ticket-selection {
+      margin: 1.5rem 0;
+    }
+
+    .ticket-type {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ticket-type:hover {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+    .ticket-type.selected {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+    .ticket-info h4 {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .ticket-info p {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .ticket-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .quantity-selector button {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid #d1d5db;
+      background: white;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quantity-selector button:hover {
+      background-color: #f3f4f6;
+    }
+
+    .quantity-selector span {
+      font-weight: 600;
+      font-size: 1.125rem;
+      min-width: 2rem;
+      text-align: center;
+    }
+
+    .total-section {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 1rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-label {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .total-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #dc2626;
+    }
+
+    /* Payment Success Modal Styles */
+    .payment-success-modal {
+      max-width: 450px;
+      width: 90%;
+      border: none;
+      border-radius: 1rem;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .payment-success-content {
+      background: white;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 4rem;
+      height: 4rem;
+      background: #10b981;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+
+    .success-icon svg {
+      width: 2rem;
+      height: 2rem;
+      color: white;
+    }
+
+    .payment-success-content h2 {
+      color: #10b981;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .payment-success-content .subtitle {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .receipt {
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      text-align: left;
+    }
+
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed #e5e7eb;
+    }
+
+    .receipt-header h3 {
+      color: #dc2626;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+
+    .receipt-header p {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .receipt-row .label {
+      color: #6b7280;
+    }
+
+    .receipt-row .value {
+      color: #111827;
+      font-weight: 500;
+    }
+
+    .receipt-row.total {
+      border-top: 1px solid #e5e7eb;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+    }
+
+    .receipt-row.total .value {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #dc2626;
+    }
+
+    .receipt-row.grand-total {
+      border-top: 2px solid #111827;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+    }
+
+    .receipt-row.grand-total .label {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .receipt-row.grand-total .value {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #111827;
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      color: #374151;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-success {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: #10b981;
+      border: none;
+      border-radius: 0.5rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-success:hover {
+      background: #059669;
+    }
   </style>
 </head>
 <body>
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
   <!-- Header -->
   <header class="header">
     <div class="container">
       <div class="header-content">
-        <div class="logo-section">
+        <a href="{{ url_for('index') }}" class="logo-section" style="text-decoration: none;">
           <div class="logo-icon">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -804,18 +1105,23 @@
             <h1>Apex Predator</h1>
             <p>Premium Boxing Tickets</p>
           </div>
-        </div>
+        </a>
 
         <nav class="nav">
-          <a href="homepage.html" class="nav-link">Home</a>
-          <a href="fighters.html" class="nav-link">Fighters</a>
-          <a href="tickets.html" class="nav-link active">Tickets</a>
-          <a href="contact.html" class="nav-link">Contact Us</a>
+          <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+          <a href="{{ url_for('fighters') }}" class="nav-link">Fighters</a>
+          <a href="{{ url_for('tickets') }}" class="nav-link active">Tickets</a>
+          <a href="{{ url_for('contact') }}" class="nav-link">Contact Us</a>
         </nav>
 
         <div class="header-actions">
-          <button class="btn btn-login" onclick="loginModal.showModal()">Login</button>
-          <button class="btn btn-primary" onclick="signupModal.showModal()">Sign Up</button>
+          {% if user %}
+            <span class="welcome-text">Welcome, {{ user.first_name }}!</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-primary" style="text-decoration: none;">Logout</a>
+          {% else %}
+            <button class="btn btn-login" onclick="document.getElementById('loginModal').showModal()">Login</button>
+            <button class="btn btn-primary" onclick="document.getElementById('signupModal').showModal()">Sign Up</button>
+          {% endif %}
         </div>
 
         <button class="mobile-menu-btn">
@@ -880,10 +1186,10 @@
       </div>
 
       <div id="eventsGrid" class="events-grid">
-        <!-- Event 1 -->
+        <!-- Event 1 - Championship Showdown -->
         <div class="event-card" data-location="New York, NY" data-weight="Heavyweight" data-featured="true">
           <div class="event-image">
-            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80 " alt="Boxing Ring">
+            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80" alt="Boxing Ring">
             <span class="featured-badge">FEATURED</span>
           </div>
           <div class="event-content">
@@ -891,12 +1197,12 @@
 
             <div class="fighters-grid">
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">Mike "Thunder" Johnson</div>
                 <div class="fighter-record">28-0-0 (22 KO)</div>
               </div>
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">Carlos "El Toro" Rodriguez</div>
                 <div class="fighter-record">26-1-0 (20 KO)</div>
               </div>
@@ -925,27 +1231,31 @@
                 <div class="price-label">Starting from</div>
                 <div class="price">$75</div>
               </div>
-              <button class="btn btn-primary" onclick="bookingModal.showModal()">Book Now</button>
+              {% if user %}
+                <button class="btn btn-primary" onclick="openBookingModal('Championship Showdown', 'Madison Square Garden', 'March 15, 2026', 75)">Book Now</button>
+              {% else %}
+                <button class="btn btn-primary" onclick="document.getElementById('loginPromptModal').showModal()">Book Now</button>
+              {% endif %}
             </div>
           </div>
         </div>
 
-        <!-- Event 2 -->
+        <!-- Event 2 - Battle for Glory -->
         <div class="event-card" data-location="Las Vegas, NV" data-weight="Middleweight" data-featured="false">
           <div class="event-image">
-            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80 " alt="Boxing Ring">
+            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80" alt="Boxing Ring">
           </div>
           <div class="event-content">
             <h3 class="event-title">Battle for Glory</h3>
 
             <div class="fighters-grid">
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">Alex "The Beast" Chen</div>
                 <div class="fighter-record">22-3-0 (18 KO)</div>
               </div>
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">Marcus "Lightning" Webb</div>
                 <div class="fighter-record">24-2-0 (16 KO)</div>
               </div>
@@ -974,15 +1284,19 @@
                 <div class="price-label">Starting from</div>
                 <div class="price">$50</div>
               </div>
-              <button class="btn btn-primary" onclick="bookingModal.showModal()">Book Now</button>
+              {% if user %}
+                <button class="btn btn-primary" onclick="openBookingModal('Battle for Glory', 'MGM Grand Garden Arena', 'April 22, 2026', 50)">Book Now</button>
+              {% else %}
+                <button class="btn btn-primary" onclick="document.getElementById('loginPromptModal').showModal()">Book Now</button>
+              {% endif %}
             </div>
           </div>
         </div>
 
-        <!-- Event 3 -->
+        <!-- Event 3 - UK Championship Night -->
         <div class="event-card" data-location="London, UK" data-weight="Light Heavyweight" data-featured="true">
           <div class="event-image">
-            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80 " alt="Boxing Ring">
+            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80" alt="Boxing Ring">
             <span class="featured-badge">FEATURED</span>
           </div>
           <div class="event-content">
@@ -990,12 +1304,12 @@
 
             <div class="fighters-grid">
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">James "Bull" Thompson</div>
                 <div class="fighter-record">30-1-0 (25 KO)</div>
               </div>
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">Vladimir "The Russian" Kozlov</div>
                 <div class="fighter-record">27-4-0 (21 KO)</div>
               </div>
@@ -1024,27 +1338,31 @@
                 <div class="price-label">Starting from</div>
                 <div class="price">£65</div>
               </div>
-              <button class="btn btn-primary" onclick="bookingModal.showModal()">Book Now</button>
+              {% if user %}
+                <button class="btn btn-primary" onclick="openBookingModal('UK Championship Night', 'The O2 Arena London', 'May 10, 2026', 65)">Book Now</button>
+              {% else %}
+                <button class="btn btn-primary" onclick="document.getElementById('loginPromptModal').showModal()">Book Now</button>
+              {% endif %}
             </div>
           </div>
         </div>
 
-        <!-- Event 4 -->
+        <!-- Event 4 - Brooklyn Brawl -->
         <div class="event-card" data-location="Brooklyn, NY" data-weight="Welterweight" data-featured="false">
           <div class="event-image">
-            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80 " alt="Boxing Ring">
+            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80" alt="Boxing Ring">
           </div>
           <div class="event-content">
             <h3 class="event-title">Brooklyn Brawl</h3>
 
             <div class="fighters-grid">
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1570170609489-43197f518df0?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">Shawn "Sugar" Porter</div>
                 <div class="fighter-record">31-4-1 (17 KO)</div>
               </div>
               <div class="fighter">
-                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80 " alt="Fighter">
+                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=400&q=80" alt="Fighter">
                 <div class="fighter-name">Keith "One Time" Thurman</div>
                 <div class="fighter-record">30-1-0 (22 KO)</div>
               </div>
@@ -1073,7 +1391,11 @@
                 <div class="price-label">Starting from</div>
                 <div class="price">$45</div>
               </div>
-              <button class="btn btn-primary" onclick="bookingModal.showModal()">Book Now</button>
+              {% if user %}
+                <button class="btn btn-primary" onclick="openBookingModal('Brooklyn Brawl', 'Barclays Center', 'June 5, 2026', 45)">Book Now</button>
+              {% else %}
+                <button class="btn btn-primary" onclick="document.getElementById('loginPromptModal').showModal()">Book Now</button>
+              {% endif %}
             </div>
           </div>
         </div>
@@ -1099,8 +1421,12 @@
         <h2>Can't Find What You're Looking For?</h2>
         <p>Sign up for our newsletter to get notified about new events and exclusive offers</p>
         <div class="cta-buttons">
-          <button class="btn btn-primary btn-large" onclick="signupModal.showModal()">Sign Up Now</button>
-          <button class="btn btn-white btn-large" onclick="loginModal.showModal()">Login</button>
+          {% if not user %}
+            <button class="btn btn-primary btn-large" onclick="document.getElementById('signupModal').showModal()">Sign Up Now</button>
+            <button class="btn btn-white btn-large" onclick="document.getElementById('loginModal').showModal()">Login</button>
+          {% else %}
+            <a href="{{ url_for('contact') }}" class="btn btn-white btn-large" style="text-decoration: none;">Contact Us</a>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -1121,6 +1447,29 @@
           </div>
           <p style="font-size: 0.875rem;">Your premier destination for boxing event tickets worldwide.</p>
         </div>
+        <div>
+          <h4 style="color: white; font-weight: 700; margin-bottom: 1rem; font-size: 0.875rem;">Quick Links</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 0.5rem;"><a href="{{ url_for('tickets') }}" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">Browse Events</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href="{{ url_for('fighters') }}" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">Fighters</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">Venues</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: white; font-weight: 700; margin-bottom: 1rem; font-size: 0.875rem;">Support</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">Help Center</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href="{{ url_for('contact') }}" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">Contact Us</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: white; font-weight: 700; margin-bottom: 1rem; font-size: 0.875rem;">Legal</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">Terms of Service</a></li>
+            <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #d1d5db; text-decoration: none; font-size: 0.875rem;">Privacy Policy</a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Apex Predator. All rights reserved. Experience the thrill of live boxing.</p>
@@ -1128,34 +1477,41 @@
     </div>
   </footer>
 
+  {% if not user %}
   <!-- Login Modal -->
   <dialog id="loginModal">
     <div class="modal-content">
-      <button class="modal-close" onclick="loginModal.close()">&times;</button>
+      <button class="modal-close" onclick="document.getElementById('loginModal').close()">&times;</button>
       <div class="modal-body">
         <div class="modal-header">
           <h2>Welcome Back</h2>
           <p>Login to access your account and tickets</p>
         </div>
-        <form onsubmit="event.preventDefault(); loginModal.close();">
+        <form action="{{ url_for('login') }}" method="POST">
           <div class="form-group">
             <label>Email Address</label>
-            <input type="email" placeholder="email@example.com" required>
+            <input type="email" name="email" placeholder="email@example.com" required>
           </div>
           <div class="form-group">
             <label>Password</label>
-            <input type="password" placeholder="Enter your password" required>
+            <input type="password" name="password" placeholder="Enter your password" required>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #4b5563; cursor: pointer;">
+              <input type="checkbox" style="accent-color: #dc2626;"> Remember me
+            </label>
+            <a href="#" style="font-size: 0.875rem; color: #dc2626; text-decoration: none;">Forgot password?</a>
           </div>
           <button type="submit" class="btn-submit">Login</button>
         </form>
         <div class="divider"><span>OR</span></div>
         <button class="social-btn">
-          <img src="https://www.svgrepo.com/show/475656/google-color.svg " alt="Google">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
           Continue with Google
         </button>
         <div class="modal-footer">
           Don't have an account?
-          <button onclick="loginModal.close(); signupModal.showModal()">Sign up</button>
+          <button onclick="document.getElementById('loginModal').close(); document.getElementById('signupModal').showModal()">Sign up</button>
         </div>
       </div>
     </div>
@@ -1164,76 +1520,403 @@
   <!-- Signup Modal -->
   <dialog id="signupModal">
     <div class="modal-content">
-      <button class="modal-close" onclick="signupModal.close()">&times;</button>
+      <button class="modal-close" onclick="document.getElementById('signupModal').close()">&times;</button>
       <div class="modal-body">
         <div class="modal-header">
           <h2>Create Account</h2>
           <p>Join Apex Predator for exclusive ringside access</p>
         </div>
-
-        <form style="display: flex; flex-direction: column; gap: 1rem;">
+        <form action="{{ url_for('signup') }}" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label>First Name</label>
-              <input type="text" placeholder="First Name" required>
+              <input type="text" name="first_name" placeholder="First Name" required>
             </div>
             <div class="form-group">
               <label>Last Name</label>
-              <input type="text" placeholder="Last Name" required>
+              <input type="text" name="last_name" placeholder="Last Name" required>
             </div>
           </div>
-
           <div class="form-group">
             <label>Email Address</label>
-            <input type="email" placeholder="email@example.com" required>
+            <input type="email" name="email" placeholder="email@example.com" required>
           </div>
-
           <div class="form-group">
             <label>Password</label>
-            <input type="password" placeholder="Create a password" required>
-            <p style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">Must be at least 8 characters long.</p>
+            <input type="password" name="password" placeholder="Create a password" required>
+            <p class="hint">Must be at least 8 characters long.</p>
           </div>
-
           <div class="checkbox-group">
             <input type="checkbox" id="terms" required>
             <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
           </div>
-
-          <button type="submit" class="btn-primary" style="width: 100%;">Create Account</button>
+          <button type="submit" class="btn-submit">Create Account</button>
         </form>
-
-        <div class="divider">
-          <span>OR</span>
-        </div>
-
+        <div class="divider"><span>OR</span></div>
         <button class="social-btn">
-          <img src="https://www.svgrepo.com/show/475656/google-color.svg " alt="Google">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
           Sign up with Google
         </button>
-
         <div class="modal-footer">
-          Already have an account? <button onclick="signupModal.close(); loginModal.showModal()" style="color: #dc2626; font-weight: 700; background: none; border: none; cursor: pointer;">Login</button>
+          Already have an account?
+          <button onclick="document.getElementById('signupModal').close(); document.getElementById('loginModal').showModal()">Login</button>
         </div>
       </div>
     </div>
   </dialog>
 
+  <!-- Login Prompt Modal (for non-logged in users clicking Book Now) -->
+  <dialog id="loginPromptModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="document.getElementById('loginPromptModal').close()">&times;</button>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h2>Login Required</h2>
+          <p>Please log in or sign up to book tickets</p>
+        </div>
+        <p style="margin-bottom: 1.5rem; color: #4b5563;">You need to be logged in to complete your booking.</p>
+        <div style="display: flex; gap: 1rem;">
+          <button class="btn btn-outline" style="flex: 1;" onclick="document.getElementById('loginPromptModal').close(); document.getElementById('loginModal').showModal()">Login</button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="document.getElementById('loginPromptModal').close(); document.getElementById('signupModal').showModal()">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  {% endif %}
+
+  {% if user %}
   <!-- Booking Modal -->
   <dialog id="bookingModal">
-    <div class="modal-content">
-      <button class="modal-close" onclick="bookingModal.close()">&times;</button>
+    <div class="modal-content booking-modal-content">
+      <button class="modal-close" onclick="closeBookingModal()">&times;</button>
       <div class="modal-body">
         <div class="modal-header">
           <h2>Book Tickets</h2>
-          <p>Complete your purchase for this event</p>
+          <p id="bookingEventName">Select your tickets</p>
         </div>
-        <p style="margin-bottom: 1.5rem; color: #4b5563;">Please log in or sign up to complete your booking.</p>
-        <div style="display: flex; gap: 1rem;">
-          <button class="btn btn-outline" style="flex: 1;" onclick="bookingModal.close(); loginModal.showModal()">Login</button>
-          <button class="btn btn-primary" style="flex: 1;" onclick="bookingModal.close(); signupModal.showModal()">Sign Up</button>
+
+        <div class="ticket-selection">
+          <div class="ticket-type selected" onclick="selectTicket(this, 'general', 1)" data-price="75">
+            <div class="ticket-info">
+              <h4>General Admission</h4>
+              <p>Standard seating with great view</p>
+            </div>
+            <div class="ticket-price" id="price-general">$75</div>
+          </div>
+
+          <div class="ticket-type" onclick="selectTicket(this, 'vip', 2)" data-price="150">
+            <div class="ticket-info">
+              <h4>VIP Ringside</h4>
+              <p>Premium seating closest to the ring</p>
+            </div>
+            <div class="ticket-price" id="price-vip">$150</div>
+          </div>
+
+          <div class="ticket-type" onclick="selectTicket(this, 'premium', 3.33)" data-price="250">
+            <div class="ticket-info">
+              <h4>Premium Package</h4>
+              <p>Ringside + Meet & Greet + Merchandise</p>
+            </div>
+            <div class="ticket-price" id="price-premium">$250</div>
+          </div>
+        </div>
+
+        <div class="quantity-selector">
+          <span>Quantity:</span>
+          <button onclick="changeQuantity(-1)">−</button>
+          <span id="ticketQuantity">1</span>
+          <button onclick="changeQuantity(1)">+</button>
+        </div>
+
+        <div class="total-section">
+          <span class="total-label">Total:</span>
+          <span class="total-price" id="totalPrice">$75</span>
+        </div>
+
+        <button class="btn-submit" style="margin-top: 1rem;" onclick="proceedToPayment()">Proceed to Payment</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Payment Modal -->
+  <dialog id="paymentModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h2>Payment Details</h2>
+          <p id="paymentEventName">Complete your purchase</p>
+        </div>
+
+        <div style="background: #f3f4f6; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <span style="color: #6b7280;">Order Total:</span>
+            <span style="font-weight: 700;" id="paymentTotal">$75</span>
+          </div>
+        </div>
+
+        <form onsubmit="processPayment(event)">
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="saveCard">
+            <label for="saveCard">Save card for future purchases</label>
+          </div>
+          <button type="submit" class="btn-submit">Pay Now</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1rem;">
+          <svg width="120" height="40" viewBox="0 0 120 40" style="opacity: 0.5;">
+            <rect x="10" y="15" width="30" height="20" rx="2" fill="#eb001b"/>
+            <rect x="25" y="15" width="30" height="20" rx="2" fill="#f79e1b"/>
+            <text x="65" y="30" font-size="10" fill="#666">Visa</text>
+            <text x="90" y="30" font-size="10" fill="#666">MC</text>
+          </svg>
         </div>
       </div>
     </div>
   </dialog>
+
+  <!-- Payment Success Modal -->
+  <dialog id="paymentSuccessModal" class="payment-success-modal">
+    <div class="payment-success-content">
+      <div class="success-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+
+      <h2>Payment Successful!</h2>
+      <p class="subtitle">Your tickets have been booked successfully</p>
+
+      <div class="receipt">
+        <div class="receipt-header">
+          <h3>APPEX PREDATOR</h3>
+          <p>Official Receipt</p>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Booking ID</span>
+          <span class="value" id="receiptBookingId">#APX-2026-CU666D</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Date</span>
+          <span class="value" id="receiptDate">Mar 12, 2026</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Event</span>
+          <span class="value" id="receiptEvent">Championship Showdown</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Venue</span>
+          <span class="value" id="receiptVenue">Madison Square Garden</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Event Date</span>
+          <span class="value" id="receiptEventDate">March 15, 2026</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Ticket Type</span>
+          <span class="value" id="receiptTicketType">Premium Package</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Quantity</span>
+          <span class="value" id="receiptQuantity">1 ticket</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Price per ticket</span>
+          <span class="value" id="receiptPricePerTicket">$250.00</span>
+        </div>
+
+        <div class="receipt-row total">
+          <span class="label">Subtotal</span>
+          <span class="value" id="receiptSubtotal">$250.00</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="label">Service Fee (5%)</span>
+          <span class="value" id="receiptServiceFee">$13.00</span>
+        </div>
+
+        <div class="receipt-row grand-total">
+          <span class="label">Total Paid</span>
+          <span class="value" id="receiptTotal">$263.00</span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <button class="btn-secondary" onclick="downloadTicket()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Download
+        </button>
+        <button class="btn-success" onclick="closePaymentSuccessModal()">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    let currentEvent = {
+      name: '',
+      venue: '',
+      date: '',
+      basePrice: 75,
+      selectedTicket: 'general',
+      ticketPrice: 75,
+      quantity: 1
+    };
+
+    function openBookingModal(eventName, venue, date, basePrice) {
+      currentEvent = {
+        name: eventName,
+        venue: venue,
+        date: date,
+        basePrice: basePrice,
+        selectedTicket: 'general',
+        ticketPrice: basePrice,
+        quantity: 1
+      };
+
+      document.getElementById('bookingEventName').textContent = eventName + ' - ' + venue;
+      document.getElementById('price-general').textContent = '$' + basePrice;
+      document.getElementById('price-vip').textContent = '$' + (basePrice * 2);
+      document.getElementById('price-premium').textContent = '$' + Math.round(basePrice * 3.33);
+
+      // Reset to general admission
+      document.querySelectorAll('.ticket-type').forEach(t => t.classList.remove('selected'));
+      document.querySelector('.ticket-type').classList.add('selected');
+
+      updateTotal();
+      document.getElementById('bookingModal').showModal();
+    }
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').close();
+    }
+
+    function selectTicket(element, type, multiplier) {
+      document.querySelectorAll('.ticket-type').forEach(t => t.classList.remove('selected'));
+      element.classList.add('selected');
+
+      currentEvent.selectedTicket = type;
+      currentEvent.ticketPrice = Math.round(currentEvent.basePrice * multiplier);
+      updateTotal();
+    }
+
+    function changeQuantity(change) {
+      const newQty = currentEvent.quantity + change;
+      if (newQty >= 1 && newQty <= 10) {
+        currentEvent.quantity = newQty;
+        document.getElementById('ticketQuantity').textContent = newQty;
+        updateTotal();
+      }
+    }
+
+    function updateTotal() {
+      const total = currentEvent.ticketPrice * currentEvent.quantity;
+      document.getElementById('totalPrice').textContent = '$' + total;
+    }
+
+    function proceedToPayment() {
+      closeBookingModal();
+      document.getElementById('paymentEventName').textContent = currentEvent.name + ' - ' + currentEvent.venue;
+      document.getElementById('paymentTotal').textContent = '$' + (currentEvent.ticketPrice * currentEvent.quantity);
+      document.getElementById('paymentModal').showModal();
+    }
+
+    function closePaymentModal() {
+      document.getElementById('paymentModal').close();
+    }
+
+    function processPayment(event) {
+      event.preventDefault();
+      closePaymentModal();
+      showPaymentSuccess();
+    }
+
+    function generateBookingId() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let id = '#APX-2026-';
+      for (let i = 0; i < 6; i++) {
+        id += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return id;
+    }
+
+    function getTicketTypeName(type) {
+      const names = {
+        'general': 'General Admission',
+        'vip': 'VIP Ringside',
+        'premium': 'Premium Package'
+      };
+      return names[type] || type;
+    }
+
+    function showPaymentSuccess() {
+      const subtotal = currentEvent.ticketPrice * currentEvent.quantity;
+      const serviceFee = Math.round(subtotal * 0.05 * 100) / 100;
+      const total = subtotal + serviceFee;
+      const today = new Date();
+      const dateStr = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      document.getElementById('receiptBookingId').textContent = generateBookingId();
+      document.getElementById('receiptDate').textContent = dateStr;
+      document.getElementById('receiptEvent').textContent = currentEvent.name;
+      document.getElementById('receiptVenue').textContent = currentEvent.venue;
+      document.getElementById('receiptEventDate').textContent = currentEvent.date;
+      document.getElementById('receiptTicketType').textContent = getTicketTypeName(currentEvent.selectedTicket);
+      document.getElementById('receiptQuantity').textContent = currentEvent.quantity + (currentEvent.quantity === 1 ? ' ticket' : ' tickets');
+      document.getElementById('receiptPricePerTicket').textContent = '$' + currentEvent.ticketPrice.toFixed(2);
+      document.getElementById('receiptSubtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('receiptServiceFee').textContent = '$' + serviceFee.toFixed(2);
+      document.getElementById('receiptTotal').textContent = '$' + total.toFixed(2);
+
+      document.getElementById('paymentSuccessModal').showModal();
+    }
+
+    function closePaymentSuccessModal() {
+      document.getElementById('paymentSuccessModal').close();
+      // Reset form
+      currentEvent = {
+        name: '',
+        venue: '',
+        date: '',
+        basePrice: 75,
+        selectedTicket: 'general',
+        ticketPrice: 75,
+        quantity: 1
+      };
+    }
+
+    function downloadTicket() {
+      alert('Ticket download started! (Demo feature)');
+    }
+  </script>
+  {% endif %}
+
 </body>
 </html>

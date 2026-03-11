@@ -71,6 +71,36 @@
     }
     .btn-primary:hover { background: #b91c1c; }
 
+    /* Flash Messages */
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .flash-messages {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 100;
+      max-width: 400px;
+    }
+    .flash-message {
+      color: white;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      animation: slideIn 0.3s ease;
+    }
+    .flash-success { background-color: #10b981; }
+    .flash-danger { background-color: #dc2626; }
+
+    /* Welcome text */
+    .welcome-text {
+      color: white;
+      font-size: 0.875rem;
+      margin-right: 0.5rem;
+    }
+
     /* Hero */
     .hero {
       background: linear-gradient(to bottom right, #111827, #991b1b, #111827);
@@ -493,15 +523,318 @@
       font-size: 0.875rem;
     }
     .modal-footer button:hover { text-decoration: underline; }
+
+    /* Fighter Profile Modal Styles */
+    .fighter-profile-modal {
+      max-width: 600px;
+      width: 95%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .fighter-profile-header {
+      position: relative;
+      height: 250px;
+      background: linear-gradient(135deg, #111827 0%, #374151 100%);
+      overflow: hidden;
+    }
+
+    .fighter-profile-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+
+    .fighter-profile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+    }
+
+    .fighter-profile-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1.5rem;
+      background: #dc2626;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fighter-profile-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      color: white;
+    }
+
+    .fighter-profile-info h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+    }
+
+    .fighter-profile-info .nickname {
+      font-size: 1.125rem;
+      color: #f87171;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .fighter-profile-info .record {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .fighter-profile-info .record span {
+      color: #dc2626;
+    }
+
+    .fighter-profile-body {
+      padding: 2rem;
+    }
+
+    .fighter-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .fighter-stat-box {
+      background: #f9fafb;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+    }
+
+    .fighter-stat-box .label {
+      font-size: 0.75rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .fighter-stat-box .value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .fighter-details-section {
+      margin-bottom: 2rem;
+    }
+
+    .fighter-details-section h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .fighter-details-section h3 svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: #dc2626;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .detail-item .label {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .detail-item .value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .fighter-bio {
+      background: #f9fafb;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #dc2626;
+    }
+
+    .fighter-bio p {
+      color: #4b5563;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .fighter-attributes {
+      margin-bottom: 2rem;
+    }
+
+    .attribute-row {
+      margin-bottom: 1.25rem;
+    }
+
+    .attribute-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .attribute-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+      text-transform: uppercase;
+    }
+
+    .attribute-value {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .attribute-bar {
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .attribute-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .fighter-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .fighter-actions .btn-primary {
+      flex: 1;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+
+    .fighter-actions .btn-outline {
+      flex: 1;
+      padding: 1rem;
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .fighter-actions .btn-outline:hover {
+      border-color: #dc2626;
+      color: #dc2626;
+    }
+
+    .recent-fights {
+      margin-top: 1.5rem;
+    }
+
+    .fight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      background: #f9fafb;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    .fight-row.win {
+      border-left: 4px solid #10b981;
+    }
+
+    .fight-row.loss {
+      border-left: 4px solid #ef4444;
+    }
+
+    .fight-opponent {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .fight-result {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .result-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.375rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .result-badge.win {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .result-badge.loss {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .fight-method {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
 
   <header>
     <div class="container header-inner">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <a href="index.html" class="flex items-center gap-3" style="text-decoration: none;">
+          <a href="{{ url_for('index') }}" class="flex items-center gap-3" style="text-decoration: none;">
             <div class="logo-icon">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -514,14 +847,19 @@
           </a>
         </div>
         <nav class="hidden md:flex items-center gap-6">
-          <a href="homepage.html" class="nav-link">Home</a>
-          <a href="fighters.html" class="nav-link active">Fighters</a>
-          <a href="tickets.html" class="nav-link">Tickets</a>
-          <a href="contact.html" class="nav-link">Contact Us</a>
+          <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+          <a href="{{ url_for('fighters') }}" class="nav-link active">Fighters</a>
+          <a href="{{ url_for('tickets') }}" class="nav-link">Tickets</a>
+          <a href="{{ url_for('contact') }}" class="nav-link">Contact Us</a>
         </nav>
         <div class="hidden md:flex items-center gap-3">
-          <button onclick="document.getElementById('loginModal').showModal()" class="btn-login">Login</button>
-          <button onclick="document.getElementById('signupModal').showModal()" class="btn-primary">Sign Up</button>
+          {% if user %}
+            <span class="welcome-text">Welcome, {{ user.first_name }}!</span>
+            <a href="{{ url_for('logout') }}" class="btn-primary" style="text-decoration: none;">Logout</a>
+          {% else %}
+            <button onclick="document.getElementById('loginModal').showModal()" class="btn-login">Login</button>
+            <button onclick="document.getElementById('signupModal').showModal()" class="btn-primary">Sign Up</button>
+          {% endif %}
         </div>
       </div>
     </div>
@@ -532,8 +870,8 @@
       <h2>World Class Athletes</h2>
       <p>Explore the rankings and statistics of the fiercest competitors in the ring today.</p>
       <div class="search-box">
-        <input type="text" placeholder="Search for a fighter...">
-        <button>Search</button>
+        <input type="text" placeholder="Search for a fighter..." id="fighterSearch">
+        <button onclick="searchFighters()">Search</button>
       </div>
     </div>
   </section>
@@ -541,20 +879,21 @@
   <div class="filter-bar">
     <div class="container">
       <div class="filter-inner">
-        <button class="filter-btn active">All Divisions</button>
-        <button class="filter-btn">P4P Rankings</button>
-        <button class="filter-btn">Heavyweight</button>
-        <button class="filter-btn">Lightweight</button>
-        <button class="filter-btn">Welterweight</button>
+        <button class="filter-btn active" onclick="filterFighters('all')">All Divisions</button>
+        <button class="filter-btn" onclick="filterFighters('p4p')">P4P Rankings</button>
+        <button class="filter-btn" onclick="filterFighters('heavyweight')">Heavyweight</button>
+        <button class="filter-btn" onclick="filterFighters('lightweight')">Lightweight</button>
+        <button class="filter-btn" onclick="filterFighters('welterweight')">Welterweight</button>
       </div>
     </div>
   </div>
 
   <main class="container">
-    <div class="grid md:grid-cols-2 lg:grid-cols-3">
-      <div class="fighter-card">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3" id="fightersGrid">
+      <!-- Fighter 1 - Mike "Thunder" Johnson -->
+      <div class="fighter-card" data-division="heavyweight" data-rank="champion">
         <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1599058917232-d750c185967c?w=600&q=80" alt="Fighter">
+          <img src="https://images.unsplash.com/photo-1599058917232-d750c185967c?w=600&q=80" alt="Mike Johnson">
           <div class="card-overlay"></div>
           <span class="card-badge">Champion</span>
           <h3 class="card-name">Mike "Thunder" Johnson</h3>
@@ -588,14 +927,14 @@
               <div class="stat-bar-fill" style="width: 82%"></div>
             </div>
           </div>
-          <button class="btn-view" style="margin-top: 1.5rem;">View Full Profile</button>
+          <button class="btn-view" onclick="openFighterProfile(0)">View Full Profile</button>
         </div>
       </div>
 
-      <!-- Add more fighter cards here -->
-      <div class="fighter-card">
+      <!-- Fighter 2 - Carlos "Lightning" Ruiz -->
+      <div class="fighter-card" data-division="welterweight" data-rank="contender">
         <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80" alt="Fighter">
+          <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80" alt="Carlos Ruiz">
           <div class="card-overlay"></div>
           <span class="card-badge" style="background: #1f2937;">Contender</span>
           <h3 class="card-name">Carlos "Lightning" Ruiz</h3>
@@ -629,13 +968,14 @@
               <div class="stat-bar-fill" style="width: 94%"></div>
             </div>
           </div>
-          <button class="btn-view" style="margin-top: 1.5rem;">View Full Profile</button>
+          <button class="btn-view" onclick="openFighterProfile(1)">View Full Profile</button>
         </div>
       </div>
 
-      <div class="fighter-card">
+      <!-- Fighter 3 - Sarah "Storm" Chen -->
+      <div class="fighter-card" data-division="lightweight" data-rank="rising">
         <div class="card-image">
-          <img src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=600&q=80" alt="Fighter">
+          <img src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=600&q=80" alt="Sarah Chen">
           <div class="card-overlay"></div>
           <span class="card-badge" style="background: #b45309;">Rising Star</span>
           <h3 class="card-name">Sarah "Storm" Chen</h3>
@@ -669,7 +1009,7 @@
               <div class="stat-bar-fill" style="width: 96%"></div>
             </div>
           </div>
-          <button class="btn-view" style="margin-top: 1.5rem;">View Full Profile</button>
+          <button class="btn-view" onclick="openFighterProfile(2)">View Full Profile</button>
         </div>
       </div>
     </div>
@@ -679,7 +1019,7 @@
     <div class="container">
       <h2>Ready to Experience Live Boxing?</h2>
       <p>Book your tickets today and witness the greatest fighters in the ring.</p>
-      <button class="btn-white">Browse Events Now</button>
+      <a href="{{ url_for('tickets') }}" class="btn-white" style="text-decoration: none; display: inline-block;">Browse Events Now</a>
     </div>
   </section>
 
@@ -700,8 +1040,8 @@
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="#">Browse Events</a></li>
-            <li><a href="fighters.html">Fighters</a></li>
+            <li><a href="{{ url_for('tickets') }}">Browse Events</a></li>
+            <li><a href="{{ url_for('fighters') }}">Fighters</a></li>
             <li><a href="#">Venues</a></li>
           </ul>
         </div>
@@ -709,7 +1049,7 @@
           <h4>Support</h4>
           <ul>
             <li><a href="#">Help Center</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
             <li><a href="#">FAQs</a></li>
           </ul>
         </div>
@@ -727,6 +1067,7 @@
     </div>
   </footer>
 
+  {% if not user %}
   <!-- Login Modal -->
   <dialog id="loginModal">
     <div class="modal-content">
@@ -736,14 +1077,14 @@
           <h2>Welcome Back</h2>
           <p>Login to access your account and tickets</p>
         </div>
-        <form onsubmit="event.preventDefault(); document.getElementById('loginModal').close();">
+        <form action="{{ url_for('login') }}" method="POST">
           <div class="form-group">
             <label>Email Address</label>
-            <input type="email" placeholder="email@example.com" required>
+            <input type="email" name="email" placeholder="email@example.com" required>
           </div>
           <div class="form-group">
             <label>Password</label>
-            <input type="password" placeholder="Enter your password" required>
+            <input type="password" name="password" placeholder="Enter your password" required>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
             <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: #4b5563; cursor: pointer;">
@@ -775,24 +1116,24 @@
           <h2>Create Account</h2>
           <p>Join Apex Predator for exclusive ringside access</p>
         </div>
-        <form onsubmit="event.preventDefault(); document.getElementById('signupModal').close();">
+        <form action="{{ url_for('signup') }}" method="POST">
           <div class="form-row">
             <div class="form-group">
               <label>First Name</label>
-              <input type="text" placeholder="First Name" required>
+              <input type="text" name="first_name" placeholder="First Name" required>
             </div>
             <div class="form-group">
               <label>Last Name</label>
-              <input type="text" placeholder="Last Name" required>
+              <input type="text" name="last_name" placeholder="Last Name" required>
             </div>
           </div>
           <div class="form-group">
             <label>Email Address</label>
-            <input type="email" placeholder="email@example.com" required>
+            <input type="email" name="email" placeholder="email@example.com" required>
           </div>
           <div class="form-group">
             <label>Password</label>
-            <input type="password" placeholder="Create a password" required>
+            <input type="password" name="password" placeholder="Create a password" required>
             <p class="hint">Must be at least 8 characters long.</p>
           </div>
           <div class="checkbox-group">
@@ -813,7 +1154,352 @@
       </div>
     </div>
   </dialog>
+  {% endif %}
 
+  <!-- Fighter Profile Modal -->
+  <dialog id="fighterProfileModal" class="fighter-profile-modal">
+    <div class="modal-content" style="position: relative;">
+      <button class="modal-close" onclick="closeFighterProfile()" style="color: white; z-index: 70;">&times;</button>
+
+      <div class="fighter-profile-header">
+        <img id="profileImage" src="" alt="Fighter">
+        <div class="fighter-profile-overlay"></div>
+        <span class="fighter-profile-badge" id="profileBadge">Champion</span>
+        <div class="fighter-profile-info">
+          <div class="nickname" id="profileNickname">"Thunder"</div>
+          <h2 id="profileName">Mike Johnson</h2>
+          <div class="record" id="profileRecord">28-0-0 <span>(22 KO)</span></div>
+        </div>
+      </div>
+
+      <div class="fighter-profile-body">
+        <!-- Quick Stats -->
+        <div class="fighter-stats-grid">
+          <div class="fighter-stat-box">
+            <div class="label">Age</div>
+            <div class="value" id="profileAge">28</div>
+          </div>
+          <div class="fighter-stat-box">
+            <div class="label">Height</div>
+            <div class="value" id="profileHeight">6'2"</div>
+          </div>
+          <div class="fighter-stat-box">
+            <div class="label">Weight</div>
+            <div class="value" id="profileWeight">240 lbs</div>
+          </div>
+        </div>
+
+        <!-- Fighter Details -->
+        <div class="fighter-details-section">
+          <h3>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            Fighter Info
+          </h3>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="label">Nationality</span>
+              <span class="value" id="profileNationality">American</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Stance</span>
+              <span class="value" id="profileStance">Orthodox</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Reach</span>
+              <span class="value" id="profileReach">78"</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Division</span>
+              <span class="value" id="profileDivision">Heavyweight</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="fighter-bio">
+          <p id="profileBio">A dominant force in the heavyweight division, Mike "Thunder" Johnson has quickly risen through the ranks with his devastating knockout power and iron chin. Undefeated in 28 professional bouts, he currently holds the WBC and WBA heavyweight titles.</p>
+        </div>
+
+        <!-- Attributes -->
+        <div class="fighter-attributes">
+          <div class="attribute-row">
+            <div class="attribute-header">
+              <span class="attribute-name">Power</span>
+              <span class="attribute-value" id="powerValue">95%</span>
+            </div>
+            <div class="attribute-bar">
+              <div class="attribute-fill" id="powerBar" style="width: 95%"></div>
+            </div>
+          </div>
+          <div class="attribute-row">
+            <div class="attribute-header">
+              <span class="attribute-name">Speed</span>
+              <span class="attribute-value" id="speedValue">82%</span>
+            </div>
+            <div class="attribute-bar">
+              <div class="attribute-fill" id="speedBar" style="width: 82%"></div>
+            </div>
+          </div>
+          <div class="attribute-row">
+            <div class="attribute-header">
+              <span class="attribute-name">Defense</span>
+              <span class="attribute-value" id="defenseValue">88%</span>
+            </div>
+            <div class="attribute-bar">
+              <div class="attribute-fill" id="defenseBar" style="width: 88%"></div>
+            </div>
+          </div>
+          <div class="attribute-row">
+            <div class="attribute-header">
+              <span class="attribute-name">Stamina</span>
+              <span class="attribute-value" id="staminaValue">85%</span>
+            </div>
+            <div class="attribute-bar">
+              <div class="attribute-fill" id="staminaBar" style="width: 85%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Fights -->
+        <div class="fighter-details-section">
+          <h3>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            Recent Fights
+          </h3>
+          <div class="recent-fights" id="recentFights">
+            <div class="fight-row win">
+              <span class="fight-opponent">vs Carlos Rodriguez</span>
+              <div class="fight-result">
+                <span class="fight-method">KO Round 5</span>
+                <span class="result-badge win">Win</span>
+              </div>
+            </div>
+            <div class="fight-row win">
+              <span class="fight-opponent">vs David Martinez</span>
+              <div class="fight-result">
+                <span class="fight-method">TKO Round 3</span>
+                <span class="result-badge win">Win</span>
+              </div>
+            </div>
+            <div class="fight-row win">
+              <span class="fight-opponent">vs James Thompson</span>
+              <div class="fight-result">
+                <span class="fight-method">UD (12)</span>
+                <span class="result-badge win">Win</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="fighter-actions">
+          <button class="btn-outline" onclick="closeFighterProfile()">Close</button>
+          <a href="{{ url_for('tickets') }}" class="btn-primary" style="text-decoration: none; text-align: center;">View Events</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Fighter data
+    const fighters = [
+      {
+        name: "Mike Johnson",
+        nickname: "Thunder",
+        fullNickname: "Mike \"Thunder\" Johnson",
+        record: "28-0-0",
+        kos: 22,
+        image: "https://images.unsplash.com/photo-1599058917232-d750c185967c?w=600&q=80",
+        badge: "Champion",
+        badgeColor: "#dc2626",
+        age: 28,
+        height: "6'2\"",
+        weight: "240 lbs",
+        nationality: "American",
+        stance: "Orthodox",
+        reach: "78\"",
+        division: "Heavyweight",
+        bio: "A dominant force in the heavyweight division, Mike \"Thunder\" Johnson has quickly risen through the ranks with his devastating knockout power and iron chin. Undefeated in 28 professional bouts, he currently holds the WBC and WBA heavyweight titles.",
+        attributes: {
+          power: 95,
+          speed: 82,
+          defense: 88,
+          stamina: 85
+        },
+        recentFights: [
+          { opponent: "Carlos Rodriguez", result: "win", method: "KO Round 5" },
+          { opponent: "David Martinez", result: "win", method: "TKO Round 3" },
+          { opponent: "James Thompson", result: "win", method: "UD (12)" }
+        ]
+      },
+      {
+        name: "Carlos Ruiz",
+        nickname: "Lightning",
+        fullNickname: "Carlos \"Lightning\" Ruiz",
+        record: "24-2-0",
+        kos: 18,
+        image: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80",
+        badge: "Contender",
+        badgeColor: "#1f2937",
+        age: 30,
+        height: "5'9\"",
+        weight: "147 lbs",
+        nationality: "Mexican",
+        stance: "Southpaw",
+        reach: "71\"",
+        division: "Welterweight",
+        bio: "Carlos \"Lightning\" Ruiz is known for his blistering hand speed and technical precision. A former Olympic silver medalist, he has become one of the most feared contenders in the welterweight division with his relentless pressure fighting style.",
+        attributes: {
+          power: 88,
+          speed: 94,
+          defense: 85,
+          stamina: 90
+        },
+        recentFights: [
+          { opponent: "Miguel Santos", result: "win", method: "TKO Round 8" },
+          { opponent: "Andre Williams", result: "loss", method: "SD (12)" },
+          { opponent: "Juan Lopez", result: "win", method: "KO Round 4" }
+        ]
+      },
+      {
+        name: "Sarah Chen",
+        nickname: "Storm",
+        fullNickname: "Sarah \"Storm\" Chen",
+        record: "15-0-0",
+        kos: 12,
+        image: "https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=600&q=80",
+        badge: "Rising Star",
+        badgeColor: "#b45309",
+        age: 26,
+        height: "5'6\"",
+        weight: "135 lbs",
+        nationality: "Chinese-American",
+        stance: "Orthodox",
+        reach: "68\"",
+        division: "Lightweight",
+        bio: "Sarah \"Storm\" Chen is one of the most exciting prospects in women's boxing. With her lightning-fast combinations and exceptional footwork, she has quickly amassed an undefeated record and captured the attention of boxing fans worldwide.",
+        attributes: {
+          power: 78,
+          speed: 96,
+          defense: 82,
+          stamina: 88
+        },
+        recentFights: [
+          { opponent: "Maria Garcia", result: "win", method: "TKO Round 6" },
+          { opponent: "Lisa Johnson", result: "win", method: "UD (10)" },
+          { opponent: "Emma Wilson", result: "win", method: "KO Round 3" }
+        ]
+      }
+    ];
+
+    // Open fighter profile modal
+    function openFighterProfile(index) {
+      const fighter = fighters[index];
+
+      // Set image and header info
+      document.getElementById('profileImage').src = fighter.image;
+      document.getElementById('profileBadge').textContent = fighter.badge;
+      document.getElementById('profileBadge').style.background = fighter.badgeColor;
+      document.getElementById('profileNickname').textContent = `"${fighter.nickname}"`;
+      document.getElementById('profileName').textContent = fighter.name;
+      document.getElementById('profileRecord').innerHTML = `${fighter.record} <span>(${fighter.kos} KO)</span>`;
+
+      // Set stats
+      document.getElementById('profileAge').textContent = fighter.age;
+      document.getElementById('profileHeight').textContent = fighter.height;
+      document.getElementById('profileWeight').textContent = fighter.weight;
+      document.getElementById('profileNationality').textContent = fighter.nationality;
+      document.getElementById('profileStance').textContent = fighter.stance;
+      document.getElementById('profileReach').textContent = fighter.reach;
+      document.getElementById('profileDivision').textContent = fighter.division;
+
+      // Set bio
+      document.getElementById('profileBio').textContent = fighter.bio;
+
+      // Set attributes
+      document.getElementById('powerValue').textContent = fighter.attributes.power + '%';
+      document.getElementById('powerBar').style.width = fighter.attributes.power + '%';
+      document.getElementById('speedValue').textContent = fighter.attributes.speed + '%';
+      document.getElementById('speedBar').style.width = fighter.attributes.speed + '%';
+      document.getElementById('defenseValue').textContent = fighter.attributes.defense + '%';
+      document.getElementById('defenseBar').style.width = fighter.attributes.defense + '%';
+      document.getElementById('staminaValue').textContent = fighter.attributes.stamina + '%';
+      document.getElementById('staminaBar').style.width = fighter.attributes.stamina + '%';
+
+      // Set recent fights
+      const fightsContainer = document.getElementById('recentFights');
+      fightsContainer.innerHTML = '';
+      fighter.recentFights.forEach(fight => {
+        const fightRow = document.createElement('div');
+        fightRow.className = `fight-row ${fight.result}`;
+        fightRow.innerHTML = `
+          <span class="fight-opponent">vs ${fight.opponent}</span>
+          <div class="fight-result">
+            <span class="fight-method">${fight.method}</span>
+            <span class="result-badge ${fight.result}">${fight.result === 'win' ? 'Win' : 'Loss'}</span>
+          </div>
+        `;
+        fightsContainer.appendChild(fightRow);
+      });
+
+      // Show modal
+      document.getElementById('fighterProfileModal').showModal();
+    }
+
+    // Close fighter profile modal
+    function closeFighterProfile() {
+      document.getElementById('fighterProfileModal').close();
+    }
+
+    // Filter fighters
+    function filterFighters(category) {
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // Filter logic
+      const cards = document.querySelectorAll('.fighter-card');
+      cards.forEach(card => {
+        if (category === 'all') {
+          card.style.display = 'block';
+        } else if (category === 'p4p') {
+          card.style.display = card.dataset.rank === 'champion' ? 'block' : 'none';
+        } else {
+          card.style.display = card.dataset.division === category ? 'block' : 'none';
+        }
+      });
+    }
+
+    // Search fighters
+    function searchFighters() {
+      const searchTerm = document.getElementById('fighterSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('.fighter-card');
+
+      cards.forEach((card, index) => {
+        const fighter = fighters[index];
+        const searchableText = `${fighter.name} ${fighter.nickname} ${fighter.division}`.toLowerCase();
+
+        if (searchableText.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Search on enter key
+    document.getElementById('fighterSearch')?.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchFighters();
+      }
+    });
+  </script>
 
 </body>
 </html>

@@ -28,6 +28,11 @@
       }
     }
 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     /* Header */
     header {
       background: linear-gradient(to right, #111827, #1f2937);
@@ -913,6 +918,309 @@
       cursor: pointer;
     }
 
+    /* Booking Modal Styles */
+    .booking-modal-content {
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .ticket-selection {
+      margin: 1.5rem 0;
+    }
+
+    .ticket-type {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ticket-type:hover {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+    .ticket-type.selected {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+    .ticket-info h4 {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .ticket-info p {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .ticket-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .quantity-selector button {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid #d1d5db;
+      background: white;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quantity-selector button:hover {
+      background-color: #f3f4f6;
+    }
+
+    .quantity-selector span {
+      font-weight: 600;
+      font-size: 1.125rem;
+      min-width: 2rem;
+      text-align: center;
+    }
+
+    .total-section {
+      border-top: 1px solid #e5e7eb;
+      padding-top: 1rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-label {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .total-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #dc2626;
+    }
+
+    /* Payment Form Styles */
+    .payment-section {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #e5e7eb;
+    }
+
+    .payment-section h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+
+    .card-input {
+      position: relative;
+    }
+
+    .card-input svg {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.5rem;
+      height: 1.5rem;
+      color: #9ca3af;
+    }
+
+    .security-code {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Processing overlay */
+    .processing-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      border-radius: 1rem;
+    }
+
+    .spinner {
+      width: 3rem;
+      height: 3rem;
+      border: 4px solid #f3f4f6;
+      border-top-color: #dc2626;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .processing-text {
+      color: #374151;
+      font-weight: 600;
+    }
+
+    /* Payment Success Modal Styles - Matching the screenshot */
+    .payment-success-modal {
+      max-width: 450px;
+      width: 90%;
+      border: none;
+      border-radius: 1rem;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .payment-success-content {
+      background: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .success-header-text {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .receipt-container {
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      text-align: left;
+    }
+
+    .receipt-title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .receipt-title h3 {
+      color: #dc2626;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .receipt-title p {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+
+    .dashed-line {
+      border-top: 2px dashed #e5e7eb;
+      margin: 1rem 0;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.4rem 0;
+      font-size: 0.9rem;
+    }
+
+    .receipt-label {
+      color: #6b7280;
+    }
+
+    .receipt-value {
+      color: #111827;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .receipt-value.highlight {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .receipt-row.total-row {
+      border-top: 1px solid #111827;
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+    }
+
+    .receipt-row.total-row .receipt-label {
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .receipt-row.total-row .receipt-value {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #111827;
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-download {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      color: #374151;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-download:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-done {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      background: #10b981;
+      border: none;
+      border-radius: 0.5rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-done:hover {
+      background: #059669;
+    }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .features-grid {
@@ -1057,11 +1365,11 @@
         <h2>Featured Events</h2>
         <p>Don't miss these championship matches</p>
       </div>
-      <button class="btn-outline">View All Events</button>
+      <a href="{{ url_for('tickets') }}" class="btn-outline" style="text-decoration: none;">View All Events</a>
     </div>
 
     <div class="events-grid">
-      <!-- Event Card 1 -->
+      <!-- Event Card 1 - Championship Showdown -->
       <div class="event-card">
         <div class="event-image">
           <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&q=80" alt="Boxing Ring">
@@ -1105,12 +1413,16 @@
               <div class="price-label">Starting from</div>
               <div class="price">$75</div>
             </div>
-            <button class="btn-primary">Book Now</button>
+            {% if user %}
+              <button class="btn-primary" onclick="openBookingModal('Championship Showdown', 'Madison Square Garden', 'March 15, 2026', 75)">Book Now</button>
+            {% else %}
+              <button class="btn-primary" onclick="loginModal.showModal()">Book Now</button>
+            {% endif %}
           </div>
         </div>
       </div>
 
-      <!-- Event Card 2 -->
+      <!-- Event Card 2 - Battle for Glory -->
       <div class="event-card">
         <div class="event-image">
           <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&q=80" alt="Boxing Ring">
@@ -1153,7 +1465,11 @@
               <div class="price-label">Starting from</div>
               <div class="price">$50</div>
             </div>
-            <button class="btn-primary">Book Now</button>
+            {% if user %}
+              <button class="btn-primary" onclick="openBookingModal('Battle for Glory', 'T-Mobile Arena', 'March 22, 2026', 50)">Book Now</button>
+            {% else %}
+              <button class="btn-primary" onclick="loginModal.showModal()">Book Now</button>
+            {% endif %}
           </div>
         </div>
       </div>
@@ -1192,7 +1508,7 @@
     </div>
 
     <div class="events-grid">
-      <!-- Event Card 3 -->
+      <!-- Event Card 3 - Heavyweight Clash -->
       <div class="event-card">
         <div class="event-image">
           <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&q=80" alt="Boxing Ring">
@@ -1235,12 +1551,16 @@
               <div class="price-label">Starting from</div>
               <div class="price">$60</div>
             </div>
-            <button class="btn-primary">Remind Me</button>
+            {% if user %}
+              <button class="btn-primary" onclick="openBookingModal('Heavyweight Clash', 'O2 Arena London', 'April 12, 2026', 60)">Book Now</button>
+            {% else %}
+              <button class="btn-primary" onclick="loginModal.showModal()">Book Now</button>
+            {% endif %}
           </div>
         </div>
       </div>
 
-      <!-- Event Card 4 -->
+      <!-- Event Card 4 - Global Brawl -->
       <div class="event-card">
         <div class="event-image">
           <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=800&q=80" alt="Boxing Ring">
@@ -1283,7 +1603,11 @@
               <div class="price-label">Starting from</div>
               <div class="price">$45</div>
             </div>
-            <button class="btn-primary">Remind Me</button>
+            {% if user %}
+              <button class="btn-primary" onclick="openBookingModal('Global Brawl', 'Saitama Super Arena', 'May 05, 2026', 45)">Book Now</button>
+            {% else %}
+              <button class="btn-primary" onclick="loginModal.showModal()">Book Now</button>
+            {% endif %}
           </div>
         </div>
       </div>
@@ -1347,7 +1671,7 @@
     <div class="cta-container">
       <h2>Ready to Experience Live Boxing?</h2>
       <p>Don't miss out on the action. Book your tickets today and witness the greatest fighters in the ring.</p>
-      <button class="btn-white">Browse Events Now</button>
+      <a href="{{ url_for('tickets') }}" class="btn-white" style="text-decoration: none; display: inline-block;">Browse Events Now</a>
     </div>
   </section>
 
@@ -1370,8 +1694,8 @@
         <div class="footer-column">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="#">Browse Events</a></li>
-            <li><a href="#">Fighters</a></li>
+            <li><a href="{{ url_for('tickets') }}">Browse Events</a></li>
+            <li><a href="{{ url_for('fighters') }}">Fighters</a></li>
             <li><a href="#">Venues</a></li>
             <li><a href="#">About Us</a></li>
           </ul>
@@ -1381,7 +1705,7 @@
           <h4>Support</h4>
           <ul>
             <li><a href="#">Help Center</a></li>
-            <li><a href="#">Contact Us</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
             <li><a href="#">FAQs</a></li>
             <li><a href="#">Refund Policy</a></li>
           </ul>
@@ -1403,6 +1727,7 @@
     </div>
   </footer>
 
+  {% if not user %}
   <!-- Login Modal -->
   <dialog id="loginModal">
     <div class="modal-content">
@@ -1502,6 +1827,363 @@
       </div>
     </div>
   </dialog>
+  {% endif %}
+
+  {% if user %}
+  <!-- Booking & Payment Modal -->
+  <dialog id="bookingModal">
+    <div class="modal-content booking-modal-content" style="position: relative;">
+      <!-- Processing Overlay -->
+      <div id="processingOverlay" class="processing-overlay" style="display: none;">
+        <div class="spinner"></div>
+        <p class="processing-text">Processing Payment...</p>
+      </div>
+
+      <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h2>Book Tickets</h2>
+          <p id="bookingEventName">Select your tickets</p>
+        </div>
+
+        <div class="ticket-selection">
+          <div class="ticket-type selected" onclick="selectTicket(this, 'general', 1)" data-price="75">
+            <div class="ticket-info">
+              <h4>General Admission</h4>
+              <p>Standard seating with great view</p>
+            </div>
+            <div class="ticket-price" id="price-general">$75</div>
+          </div>
+
+          <div class="ticket-type" onclick="selectTicket(this, 'vip', 2)" data-price="150">
+            <div class="ticket-info">
+              <h4>VIP Ringside</h4>
+              <p>Premium seating closest to the ring</p>
+            </div>
+            <div class="ticket-price" id="price-vip">$150</div>
+          </div>
+
+          <div class="ticket-type" onclick="selectTicket(this, 'premium', 3.33)" data-price="250">
+            <div class="ticket-info">
+              <h4>Premium Package</h4>
+              <p>Ringside + Meet & Greet + Merchandise</p>
+            </div>
+            <div class="ticket-price" id="price-premium">$250</div>
+          </div>
+        </div>
+
+        <div class="quantity-selector">
+          <span>Quantity:</span>
+          <button onclick="changeQuantity(-1)">−</button>
+          <span id="ticketQuantity">1</span>
+          <button onclick="changeQuantity(1)">+</button>
+        </div>
+
+        <div class="total-section">
+          <span class="total-label">Total:</span>
+          <span class="total-price" id="totalPrice">$75</span>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="payment-section">
+          <h3>Payment Information</h3>
+
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input type="text" id="cardName" placeholder="John Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label>Card Number</label>
+            <div class="card-input">
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="security-code">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="processPayment()">
+          Pay Now
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Payment Success Modal - Matching the screenshot design -->
+  <dialog id="paymentSuccessModal" class="payment-success-modal">
+    <div class="payment-success-content">
+      <p class="success-header-text">Your tickets have been booked successfully</p>
+
+      <div class="receipt-container">
+        <div class="receipt-title">
+          <h3>APPEX PREDATOR</h3>
+          <p>Official Receipt</p>
+        </div>
+
+        <div class="dashed-line"></div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Booking ID</span>
+          <span class="receipt-value" id="successBookingId">#APX-2026-LHY5R7</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Date</span>
+          <span class="receipt-value" id="successDate">Mar 12, 2026</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Event</span>
+          <span class="receipt-value" id="successEvent">Championship Showdown</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Venue</span>
+          <span class="receipt-value" id="successVenue">Madison Square Garden</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Event Date</span>
+          <span class="receipt-value" id="successEventDate">March 15, 2026</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Ticket Type</span>
+          <span class="receipt-value" id="successTicketType">General Admission</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Quantity</span>
+          <span class="receipt-value" id="successQuantity">1 ticket</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Price per ticket</span>
+          <span class="receipt-value" id="successPricePer">$75.00</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Subtotal</span>
+          <span class="receipt-value highlight" id="successSubtotal">$75.00</span>
+        </div>
+
+        <div class="receipt-row">
+          <span class="receipt-label">Service Fee (5%)</span>
+          <span class="receipt-value" id="successFee">$3.75</span>
+        </div>
+
+        <div class="receipt-row total-row">
+          <span class="receipt-label">Total Paid</span>
+          <span class="receipt-value" id="successTotal">$78.75</span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <button class="btn-download" onclick="downloadTicket()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          Download
+        </button>
+        <button class="btn-done" onclick="closePaymentSuccessModal()">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    let currentEvent = {
+      name: '',
+      venue: '',
+      date: '',
+      basePrice: 75,
+      selectedTicket: 'general',
+      ticketPrice: 75,
+      quantity: 1
+    };
+
+    // Format card number with spaces
+    document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+      let formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+      e.target.value = formattedValue;
+    });
+
+    // Format expiry date
+    document.getElementById('expiryDate')?.addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.substring(0, 2) + '/' + value.substring(2, 4);
+      }
+      e.target.value = value;
+    });
+
+    function openBookingModal(eventName, venue, date, basePrice) {
+      currentEvent = {
+        name: eventName,
+        venue: venue,
+        date: date,
+        basePrice: basePrice,
+        selectedTicket: 'general',
+        ticketPrice: basePrice,
+        quantity: 1
+      };
+
+      document.getElementById('bookingEventName').textContent = eventName + ' - ' + venue;
+      document.getElementById('price-general').textContent = '$' + basePrice;
+      document.getElementById('price-vip').textContent = '$' + (basePrice * 2);
+      document.getElementById('price-premium').textContent = '$' + Math.round(basePrice * 3.33);
+
+      // Reset form
+      document.querySelectorAll('.ticket-type').forEach(t => t.classList.remove('selected'));
+      document.querySelector('.ticket-type').classList.add('selected');
+      document.getElementById('ticketQuantity').textContent = '1';
+      document.getElementById('cardName').value = '';
+      document.getElementById('cardNumber').value = '';
+      document.getElementById('expiryDate').value = '';
+      document.getElementById('cvv').value = '';
+
+      updateTotal();
+      document.getElementById('bookingModal').showModal();
+    }
+
+    function closeBookingModal() {
+      document.getElementById('bookingModal').close();
+    }
+
+    function selectTicket(element, type, multiplier) {
+      document.querySelectorAll('.ticket-type').forEach(t => t.classList.remove('selected'));
+      element.classList.add('selected');
+
+      currentEvent.selectedTicket = type;
+      currentEvent.ticketPrice = Math.round(currentEvent.basePrice * multiplier);
+      updateTotal();
+    }
+
+    function changeQuantity(change) {
+      const newQty = currentEvent.quantity + change;
+      if (newQty >= 1 && newQty <= 10) {
+        currentEvent.quantity = newQty;
+        document.getElementById('ticketQuantity').textContent = newQty;
+        updateTotal();
+      }
+    }
+
+    function updateTotal() {
+      const total = currentEvent.ticketPrice * currentEvent.quantity;
+      document.getElementById('totalPrice').textContent = '$' + total;
+    }
+
+    function validatePayment() {
+      const cardName = document.getElementById('cardName').value.trim();
+      const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+      const expiryDate = document.getElementById('expiryDate').value;
+      const cvv = document.getElementById('cvv').value;
+
+      if (!cardName) {
+        alert('Please enter cardholder name');
+        return false;
+      }
+      if (cardNumber.length < 13) {
+        alert('Please enter a valid card number');
+        return false;
+      }
+      if (!expiryDate.match(/^\d{2}\/\d{2}$/)) {
+        alert('Please enter valid expiry date (MM/YY)');
+        return false;
+      }
+      if (cvv.length < 3) {
+        alert('Please enter valid CVV');
+        return false;
+      }
+      return true;
+    }
+
+    function processPayment() {
+      if (!validatePayment()) return;
+
+      // Show processing overlay
+      document.getElementById('processingOverlay').style.display = 'flex';
+
+      // Simulate payment processing (2 seconds)
+      setTimeout(() => {
+        document.getElementById('processingOverlay').style.display = 'none';
+        closeBookingModal();
+        showPaymentSuccess();
+      }, 2000);
+    }
+
+    function generateBookingId() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let id = '#APX-2026-';
+      for (let i = 0; i < 6; i++) {
+        id += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return id;
+    }
+
+    function getTicketTypeName(type) {
+      const names = {
+        'general': 'General Admission',
+        'vip': 'VIP Ringside',
+        'premium': 'Premium Package'
+      };
+      return names[type] || type;
+    }
+
+    function showPaymentSuccess() {
+      const subtotal = currentEvent.ticketPrice * currentEvent.quantity;
+      const serviceFee = Math.round(subtotal * 0.05 * 100) / 100;
+      const total = subtotal + serviceFee;
+      const today = new Date();
+      const dateStr = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      document.getElementById('successBookingId').textContent = generateBookingId();
+      document.getElementById('successDate').textContent = dateStr;
+      document.getElementById('successEvent').textContent = currentEvent.name;
+      document.getElementById('successVenue').textContent = currentEvent.venue;
+      document.getElementById('successEventDate').textContent = currentEvent.date;
+      document.getElementById('successTicketType').textContent = getTicketTypeName(currentEvent.selectedTicket);
+      document.getElementById('successQuantity').textContent = currentEvent.quantity + (currentEvent.quantity === 1 ? ' ticket' : ' tickets');
+      document.getElementById('successPricePer').textContent = '$' + currentEvent.ticketPrice.toFixed(2);
+      document.getElementById('successSubtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('successFee').textContent = '$' + serviceFee.toFixed(2);
+      document.getElementById('successTotal').textContent = '$' + total.toFixed(2);
+
+      document.getElementById('paymentSuccessModal').showModal();
+    }
+
+    function closePaymentSuccessModal() {
+      document.getElementById('paymentSuccessModal').close();
+      // Reset form
+      currentEvent = {
+        name: '',
+        venue: '',
+        date: '',
+        basePrice: 75,
+        selectedTicket: 'general',
+        ticketPrice: 75,
+        quantity: 1
+      };
+    }
+
+    function downloadTicket() {
+      alert('Ticket download started! (Demo feature)');
+    }
+  </script>
+  {% endif %}
 
 </body>
 </html>
